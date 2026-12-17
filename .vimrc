@@ -13,7 +13,7 @@ set visualbell      " 키를 잘못눌렀을 때 화면 프레시
 set ruler            " 화면 우측 하단에 현재 커서의 위치(줄,칸) 표시
 set shiftwidth=4     " 자동 들여쓰기 4칸
 set number           " 행번호 표시, set nu 도 가능
-set fencs=ucs-bom,utf-8,euc-kr.latin1 " 한글 파일은 euc-kr로, 유니코드는 유니코드로
+set fencs=ucs-bom,utf-8,euc-kr,latin1 " 한글 파일은 euc-kr로, 유니코드는 유니코드로
 set fileencoding=utf-8 " 파일저장인코딩
 set tenc=utf-8       " 터미널 인코딩
 "set expandtab       " 탭대신 스페이스
@@ -45,7 +45,6 @@ set colorcolumn=95
  " Coding
 """"""""""""""""""""""""
 set title			 " title 표시
-set nocompatible
 
 
 """"""""""""""""""""""""
@@ -57,7 +56,7 @@ let &showbreak = '+++ '		" 한 줄이 너무 길어 여러 줄로 표현될 때,
  " markdown2ctags
 """"""""""""""""""""""""
 " markdown2ctags pwd
-let markdown2ctags_dir = '/home/lchy0113/Private/github/dev_env/markdown2ctags/markdown2ctags.py'
+let markdown2ctags_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h') . '/markdown2ctags/markdown2ctags.py'
 " Add support for markdown files in tagbar.
 let g:tagbar_type_markdown = {
     \ 'ctagstype': 'markdown',
@@ -96,14 +95,13 @@ call vundle#begin()
 	let g:airline#extensions#tabline#left_alt_sep = '|' 
 	let g:airline_theme='papercolor'
 	let g:airline#extensions#tabline#fnamemod = ':t'
-	Plugin 'Tagbar'
 	nmap <F8> :TagbarToggle<CR>
 "	Plugin 'togglenumber'
 "	nmap <F5> :ToggleNumber<CR>
 	Plugin 'majutsushi/tagbar'	"ctags 결과 표시, ctags 로 생성된 결과를 보여준다. 
 	Plugin 'plasticboy/vim-markdown'
 	Plugin 'airblade/vim-gitgutter' " 코드 변경 내역을 한눈에
-	Plugin 'Valloric/YouCompleteMe'	"코드 완성 엔진, 
+	Plugin 'ycm-core/YouCompleteMe'	"코드 완성 엔진, 
 	Plugin 'scrooloose/syntastic' " 코드 문법 체크
 	Plugin 'SirVer/ultisnips'
 	Plugin 'honza/vim-snippets'
@@ -140,7 +138,7 @@ endif
 let g:ycm_key_list_select_completion = ['<C-n>']
 let g:ycm_key_list_previous_completion=['<C-p>']
 
-let g:ycm_server_python_interpreter = '/bin/python3'
+let g:ycm_server_python_interpreter = exepath('python3')
 let g:ycm_collect_identifiers_from_comments_and_strings = 1
 let g:ycm_complete_in_strings = 1
 let g:ycm_complete_in_comments = 1
@@ -170,15 +168,6 @@ noremap <silent> <c-b> :call smooth_scroll#up(&scroll*2, 10, 5)<CR>
 noremap <silent> <c-f> :call smooth_scroll#down(&scroll*2, 10, 5)<CR>
 noremap <silent> <c-u> :call smooth_scroll#up(&scroll, 10, 3)<CR>
 noremap <silent> <c-d> :call smooth_scroll#down(&scroll, 10, 3)<CR>
-
-" for vim-airline
-let g:airline#extensions#tabline#enabled = 1 " turn on buffer list
-let g:airline#extensions#tabline#left_sep = ' ' 
-let g:airline#extensions#tabline#left_alt_sep = '|' 
-"let g:airline_theme='papercolor'
-let g:airline_theme='papercolor'	"other: papercolor
-let g:airline#extensions#tabline#fnamemod = ':t'
-set laststatus=2 " turn on bottom bar
 
 " UltiSnips
 let g:UltiSnipsExpandTrigger="<tab>"

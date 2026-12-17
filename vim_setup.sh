@@ -31,6 +31,12 @@ sudo apt-get update
 sudo apt-get install -y vim vim-nox git universal-ctags cscope fzf ripgrep \
     build-essential cmake python3-dev
 
+# exuberant-ctags 가 함께 설치되면 ctags 를 차지할 수 있으므로 universal 로 전환
+if [[ -x /usr/bin/ctags-universal ]]; then
+    sudo update-alternatives --set ctags /usr/bin/ctags-universal
+fi
+ctags --version | head -1
+
 echo "* Create Directories"
 mkdir -p "$VIM_DIR/bundle" "$VIM_DIR/plugin"
 

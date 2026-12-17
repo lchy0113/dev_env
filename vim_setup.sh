@@ -28,7 +28,7 @@ link_file() {
 
 echo "* Install Packages"
 sudo apt-get update
-sudo apt-get install -y vim vim-nox git universal-ctags cscope \
+sudo apt-get install -y vim vim-nox git universal-ctags cscope fzf ripgrep \
     build-essential cmake python3-dev
 
 echo "* Create Directories"

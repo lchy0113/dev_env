@@ -1,42 +1,50 @@
 #!/bin/bash
+set -euo pipefail
 
 ##########################################################
-# install terminator Script.
+# Install Terminator script.
 # 18/03/05 : initial code
-# 23/11/20 : add terminator config 
+# 23/11/20 : add terminator config
+# 26/12/17 : install JetBrains Mono and update setup
 ##########################################################
 
-echo "*********************************************************"
-echo "* Install Package  "
-echo "*********************************************************"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+TERMINATOR_CONF_PATH="$HOME/.config/terminator"
+TERMINATOR_CONF_FILE="$TERMINATOR_CONF_PATH/config"
+SOURCE_CONFIG="$SCRIPT_DIR/terminator_config"
 
-sudo add-apt-repository ppa:gnome-terminator
-sudo apt-get update
-
-sudo apt-get install terminator
-
-sudo apt-get install xfonts-terminus console-terminus
-
-echo "*********************************************************"
-echo "* Update terminator config  "
-echo "*********************************************************"
-
-TERMINATOR_CONF_PATH=$HOME/.config/terminator
-TERMINATOR_CONF_FILE=$TERMINATOR_CONF_PATH/config
-
-if [ -d $TERMINATOR_CONF_PATH ]
-then
-	echo "Directory $TERMINATOR_CONF_PATH exists."
-else
-	echo "Directory $TERMINATOR_CONF_PATH does not exists."
-	mkdir -p $TERMINATOR_CONF_PATH
-	echo "so created that..."
+if [[ ! -f "$SOURCE_CONFIG" ]]; then
+    echo "Error: config not found: $SOURCE_CONFIG" >&2
+    exit 1
 fi
 
-ln -Tfs $PWD/terminator_config $TERMINATOR_CONF_FILE
-echo "update terminator config."
-
 echo "*********************************************************"
-echo " Complete. "
+echo "* Install Packages"
 echo "*********************************************************"
 
+sudo apt-get update
+sudo apt-get install -y terminator fonts-jetbrains-mono
+fc-cache -f
+
+echo "*********************************************************"
+echo "* Update Terminator Config"
+echo "*********************************************************"
+
+mkdir -p "$TERMINATOR_CONF_PATH"
+
+if [[ -L "$TERMINATOR_CONF_FILE" && "$TERMINATOR_CONF_FILE" -ef "$SOURCE_CONFIG" ]]; then
+    echo "Config already linked."
+else
+    if [[ -e "$TERMINATOR_CONF_FILE" || -L "$TERMINATOR_CONF_FILE" ]]; then
+        BACKUP_FILE="$(mktemp "$TERMINATOR_CONF_FILE.$(date +%Y%m%d_%H%M%S).XXXXXX.bak")"
+        cp -a --remove-destination -- "$TERMINATOR_CONF_FILE" "$BACKUP_FILE"
+        echo "Backup: $BACKUP_FILE"
+    fi
+    ln -Tfs -- "$SOURCE_CONFIG" "$TERMINATOR_CONF_FILE"
+fi
+
+echo "*********************************************************"
+echo "* Complete."
+echo "*********************************************************"
+fc-match "JetBrains Mono"
+ls -l "$TERMINATOR_CONF_FILE"

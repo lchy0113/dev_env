@@ -47,7 +47,8 @@ link_file "$SCRIPT_DIR/colors"  "$VIM_DIR/colors"
 link_file "$SCRIPT_DIR/mark.vim" "$VIM_DIR/plugin/mark.vim"
 
 echo "* Install plugins (PluginInstall)"
-vim -u "$HOME/.vimrc" +PluginInstall +qall </dev/tty || true
+# GIT_TERMINAL_PROMPT=0: 인증 프롬프트(예: YCM 서브모듈의 bitbucket)로 멈추지 않고 실패 처리
+GIT_TERMINAL_PROMPT=0 vim -u "$HOME/.vimrc" +PluginInstall +qall </dev/tty || true
 
 echo "* Build YouCompleteMe"
 YCM_DIR="$VIM_DIR/bundle/YouCompleteMe"

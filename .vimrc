@@ -176,4 +176,36 @@ let g:UltiSnipsEditSplit="vertical"
 """"""""""""""""""""""""
  "cscope
 """"""""""""""""""""""""
-"cs add `pwd`/cscope.out
+" 현재 디렉터리에서 위로 올라가며 cscope.out 을 찾아 자동 연결한다.
+" (gen_tags.sh 로 생성한 소스 트리 어디서 열어도 :cs add 불필요)
+if has('cscope')
+	set cscopetag          " Ctrl-] / :tag 가 cscope DB 도 함께 검색
+	set csto=0             " cscope DB 우선 (1 이면 tags 우선)
+	set cscopeverbose
+
+	function! s:CscopeAutoAdd()
+		let l:db = findfile('cscope.out', '.;')
+		if empty(l:db)
+			return
+		endif
+		let l:db = fnamemodify(l:db, ':p')
+		let l:root = fnamemodify(l:db, ':h')
+		silent! cscope reset
+		execute 'silent! cscope add ' . fnameescape(l:db) . ' ' . fnameescape(l:root)
+	endfunction
+
+	augroup CscopeAuto
+		autocmd!
+		autocmd VimEnter * call s:CscopeAutoAdd()
+	augroup END
+
+	" Ctrl-\ + (s g c t e f i d) : 심볼/정의/호출자/호출함수/텍스트/egrep/파일/include/하위호출
+	nnoremap <C-\>s :cscope find s <C-R>=expand("<cword>")<CR><CR>
+	nnoremap <C-\>g :cscope find g <C-R>=expand("<cword>")<CR><CR>
+	nnoremap <C-\>c :cscope find c <C-R>=expand("<cword>")<CR><CR>
+	nnoremap <C-\>t :cscope find t <C-R>=expand("<cword>")<CR><CR>
+	nnoremap <C-\>e :cscope find e <C-R>=expand("<cword>")<CR><CR>
+	nnoremap <C-\>f :cscope find f <C-R>=expand("<cfile>")<CR><CR>
+	nnoremap <C-\>i :cscope find i ^<C-R>=expand("<cfile>")<CR>$<CR>
+	nnoremap <C-\>d :cscope find d <C-R>=expand("<cword>")<CR><CR>
+endif

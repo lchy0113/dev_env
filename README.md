@@ -8,6 +8,7 @@ git clone <저장소 주소> ~/Private/github/dev_env   # 위치는 자유
 cd ~/Private/github/dev_env
 ./vim_setup.sh            # vim, 플러그인, YCM 빌드, universal-ctags 전환, 링크
 ./install_terminator.sh   # terminator, JetBrains Mono, 설정 링크
+./install_ptyxis.sh       # Ptyxis에 D2Coding 적용 (없으면 fonts-nanum 설치)
 ```
 - 재실행해도 안전하며, 기존 파일은 `*.bak`으로 백업한다.
 - `PluginInstall` 중 인증 프롬프트(예: YCM 서브모듈의 bitbucket)가 떠도 멈추지 않고 실패 처리한다.
@@ -19,7 +20,7 @@ cd ~/Private/github/dev_env
 | `.vimrc`, `colors/`, `mark.vim` | Vim 설정, 컬러 스킴, mark 플러그인(v1.1.8, 벤더링) |
 | `markdown2ctags/` | tagbar용 markdown ctags 생성기 (벤더링, LICENSE 포함) |
 | `terminator_config` | Terminator 설정 |
-| `vim_setup.sh`, `install_terminator.sh` | 설치 스크립트 |
+| `vim_setup.sh`, `install_terminator.sh`, `install_ptyxis.sh` | 설치 스크립트 |
 | `gen_tags.sh <src_dir>` | cscope/ctags DB 생성 (`gen_tags.sh log` = git graph log) |
 | `cscope_scan.py` | python 소스용 cscope.files 생성 |
 
